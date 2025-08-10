@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Call Me</title>
+  <style>
+    body, html {
+      margin: 0; padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+    .bg {
+      position: fixed; top: 0; left: 0;
+      width: 110%; height: 110%;
+      background: url('MAGICAL_IMAGE_URL') center/cover no-repeat;
+      transform: translate(-5%, -5%);
+      transition: transform 20s ease;
+    }
+    .bg.animate {
+      transform: translate(0, 0);
+    }
+    .overlay {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      flex-direction: column;
+      color: white;
+      text-shadow: 0 0 20px rgba(255,255,255,0.8);
+    }
+    h1 {
+      font-size: 4rem; margin: 0 0 20px;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+      to { text-shadow: 0 0 30px rgba(255,255,255,1); }
+    }
+    .btn {
+      font-size: 1.5rem;
+      padding: 0.8em 2em;
+      background: rgba(255,255,255,0.3);
+      border: 2px solid white;
+      border-radius: 50px;
+      color: white;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      transition: background 0.3s;
+    }
+    .btn:hover { background: rgba(255,255,255,0.5); }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="overlay">
+    <h1>Call Me</h1>
+    <button class="btn" id="callBtn">Call Now</button>
+  </div>
+
+  <audio id="music">
+    <source src="https://www.youtube.com/watch?v=Ske8pVmXvZ4" type="audio/mp3">
+  </audio>
+
+  <script>
+    // animate background
+    window.onload = () => document.querySelector('.bg').classList.add('animate');
+
+    const music = document.getElementById('music');
+    const callBtn = document.getElementById('callBtn');
+
+    document.body.addEventListener('click', () => {
+      if (music.paused) music.play();
+    }, { once: true });
+
+    callBtn.addEventListener('click', () => {
+      window.location.href = "tel:+254742347021";
+    });
+  </script>
+</body>
+</html>
